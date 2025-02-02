@@ -23,10 +23,12 @@ case $(uname -m) in
   *) echo "Unknown architecture $(uname -m)"; exit 1 ;;
 esac
 
-curl -fO "https://packages.clickhouse.com/tgz/stable/$PKG-$LATEST_VERSION-${ARCH}.tgz" \
+curl -fO "https://packages.clickhouse.com/tgz/stable/clickhouse-common-static-$LATEST_VERSION-${ARCH}.tgz" \
   || curl -fO "https://packages.clickhouse.com/tgz/stable/$PKG-$LATEST_VERSION.tgz"
 tar -xzvf "clickhouse-common-static-$LATEST_VERSION.tgz"
-clickhouse-server-$LATEST_VERSION/install/doinst.sh
+curl -fO "https://packages.clickhouse.com/tgz/stable/clickhouse-server-$LATEST_VERSION-${ARCH}.tgz" \
+  || curl -fO "https://packages.clickhouse.com/tgz/stable/$PKG-$LATEST_VERSION.tgz"
+clickhouse-common-static-$LATEST_VERSION/install/doinst.sh
 (cd /usr/bin && ln -s clickhouse clickhouse-server && ln -sf clickhouse clickhouse-client)
 ```
 
@@ -49,7 +51,7 @@ mkdir -p /clickhouse/{instance1,instance2,instance3}/{config,data,logs}
 
 ### 实例 1 配置
 
-拷贝 `clickhouse-server-$LATEST_VERSION`下的 `config/config.xml` 文件和 `config/users.xml` 到
+拷贝 `clickhouse-server-$LATEST_VERSION`下的 `etc/clickhouse-server/config.xml` 文件和 `users.xml` 到
 `/clickhouse/instance1/config/`。
 
 创建 `/clickhouse/instance1/config/config.d` 目录,在该目录下分别创建以下文件:
