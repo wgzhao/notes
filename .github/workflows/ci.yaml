@@ -1,16 +1,18 @@
-name: ci 
+name: ci
 on:
   push:
     branches:
-      - master 
+      - master
       - main
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-python@v2
+      - uses: actions/checkout@v4
         with:
-          python-version: 3.x
-      - run: pip install mkdocs-material mkdocs-awesome-pages-plugin git+https://github.com/frankkopp/mkdocs-redirects.git git+https://github.com/vuquangtrong/mkdocs-pdf-with-js-plugin.git@0.1.2 mkdocs-git-revision-date-localized-plugin mkdocs-encryptcontent-plugin mkdocs-exclude  markdown-captions  markdown-customblocks mkdocs-rss-plugin "mkdocs-graphviz<2"
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install mkdocs-material mkdocs-rss-plugin
       - run: mkdocs gh-deploy --force
