@@ -273,7 +273,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../bigdata/addax-story/" class="md-tabs__link">
+        <a href="../../bigdata/addax-next-go-engine/" class="md-tabs__link">
           
   
   
@@ -587,6 +587,8 @@
       
         
       
+        
+      
     
     
     
@@ -633,6 +635,34 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigdata/addax-next-go-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    用 Go 重写 Addax：从数 GB 到 30MB 单二进制的演进之路
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -3709,10 +3739,12 @@
 <span class="w">  </span>*<span class="o">)</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Unknown architecture </span><span class="k">$(</span>uname<span class="w"> </span>-m<span class="k">)</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="p">;;</span>
 <span class="k">esac</span>
 
-curl<span class="w"> </span>-fO<span class="w"> </span><span class="s2">"https://packages.clickhouse.com/tgz/stable/</span><span class="nv">$PKG</span><span class="s2">-</span><span class="nv">$LATEST_VERSION</span><span class="s2">-</span><span class="si">${</span><span class="nv">ARCH</span><span class="si">}</span><span class="s2">.tgz"</span><span class="w"> </span><span class="se">\</span>
+curl<span class="w"> </span>-fO<span class="w"> </span><span class="s2">"https://packages.clickhouse.com/tgz/stable/clickhouse-common-static-</span><span class="nv">$LATEST_VERSION</span><span class="s2">-</span><span class="si">${</span><span class="nv">ARCH</span><span class="si">}</span><span class="s2">.tgz"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span><span class="o">||</span><span class="w"> </span>curl<span class="w"> </span>-fO<span class="w"> </span><span class="s2">"https://packages.clickhouse.com/tgz/stable/</span><span class="nv">$PKG</span><span class="s2">-</span><span class="nv">$LATEST_VERSION</span><span class="s2">.tgz"</span>
 tar<span class="w"> </span>-xzvf<span class="w"> </span><span class="s2">"clickhouse-common-static-</span><span class="nv">$LATEST_VERSION</span><span class="s2">.tgz"</span>
-clickhouse-server-<span class="nv">$LATEST_VERSION</span>/install/doinst.sh
+curl<span class="w"> </span>-fO<span class="w"> </span><span class="s2">"https://packages.clickhouse.com/tgz/stable/clickhouse-server-</span><span class="nv">$LATEST_VERSION</span><span class="s2">-</span><span class="si">${</span><span class="nv">ARCH</span><span class="si">}</span><span class="s2">.tgz"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="o">||</span><span class="w"> </span>curl<span class="w"> </span>-fO<span class="w"> </span><span class="s2">"https://packages.clickhouse.com/tgz/stable/</span><span class="nv">$PKG</span><span class="s2">-</span><span class="nv">$LATEST_VERSION</span><span class="s2">.tgz"</span>
+clickhouse-common-static-<span class="nv">$LATEST_VERSION</span>/install/doinst.sh
 <span class="o">(</span><span class="nb">cd</span><span class="w"> </span>/usr/bin<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>ln<span class="w"> </span>-s<span class="w"> </span>clickhouse<span class="w"> </span>clickhouse-server<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>ln<span class="w"> </span>-sf<span class="w"> </span>clickhouse<span class="w"> </span>clickhouse-client<span class="o">)</span>
 </code></pre></div>
 <h2 id="clickhouse_1">创建多个 ClickHouse 实例<a class="headerlink" href="#clickhouse_1" title="Permanent link">&para;</a></h2>
@@ -3727,7 +3759,7 @@ clickhouse-server-<span class="nv">$LATEST_VERSION</span>/install/doinst.sh
 </ul>
 <h2 id="_3">配置每个实例<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <h3 id="1">实例 1 配置<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
-<p>拷贝 <code>clickhouse-server-$LATEST_VERSION</code>下的 <code>config/config.xml</code> 文件和 <code>config/users.xml</code> 到
+<p>拷贝 <code>clickhouse-server-$LATEST_VERSION</code>下的 <code>etc/clickhouse-server/config.xml</code> 文件和 <code>users.xml</code> 到
 <code>/clickhouse/instance1/config/</code>。</p>
 <p>创建 <code>/clickhouse/instance1/config/config.d</code> 目录,在该目录下分别创建以下文件:</p>
 <p><strong>config.xml</strong></p>
