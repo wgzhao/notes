@@ -591,6 +591,8 @@
       
         
       
+        
+      
     
     
     
@@ -654,6 +656,34 @@
     
   
     用 Go 重写 Addax：从数 GB 到 30MB 单二进制的演进之路
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../addax-next-production-benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Addax Next 生产全量性能实测：从 Java 到 Go 的 2.47 倍提速
   
 
     
@@ -3914,15 +3944,7 @@ sudo ipa-client-install --uninstall
 <hr />
 <h1 id="2-secure-ambari-via-ambari-server-setup-security"><a name="section-2"></a> 2. Secure Ambari via ambari-server setup-security<a class="headerlink" href="#2-secure-ambari-via-ambari-server-setup-security" title="Permanent link">&para;</a></h1>
 <p>Lets use FreeIPA Generated certificate for Options 1 and 4 in <code>ambari-server setup-security</code></p>
-<p><code>Security setup options...
-===========================================================================
-Choose one of the following options:
-  *[1] Enable HTTPS for Ambari server.
-  *[2] Encrypt passwords stored in ambari.properties file.
-  [3] Setup Ambari kerberos JAAS configuration.
-  *[4] Setup truststore.
-  [5] Import certificate to truststore.
-===========================================================================</code></p>
+<p><code>Security setup options... =========================================================================== Choose one of the following options: *[1] Enable HTTPS for Ambari server. *[2] Encrypt passwords stored in ambari.properties file. [3] Setup Ambari kerberos JAAS configuration. *[4] Setup truststore. [5] Import certificate to truststore. ===========================================================================</code></p>
 <p><strong>Preparation:</strong> Create certificates on all ipa-client hosts (run this on each node)</p>
 <p>Ensure SELinux is not enforcing, else requesting a certificate as the root user with admin's kerberos ticket will be denied by the system and certificate will not be created. </p>
 <div class="highlight"><pre><span></span><code>getenforce

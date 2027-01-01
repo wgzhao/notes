@@ -589,6 +589,8 @@
       
         
       
+        
+      
     
     
     
@@ -651,6 +653,34 @@
     
   
     用 Go 重写 Addax：从数 GB 到 30MB 单二进制的演进之路
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigdata/addax-next-production-benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Addax Next 生产全量性能实测：从 Java 到 Go 的 2.47 倍提速
   
 
     
@@ -3877,8 +3907,7 @@
 </code></pre></div>
 <p><img alt="" src="https://pic1.zhimg.com/80/v2-4cfe1af22d6cb59963296ea8c5014844_hd.jpg" /></p>
 <p>我们可以通过设置'hue'参数，对x轴的数据进行细分，细分的条件就是'hue'的参数值，比如这里我们的x轴是'class'（仓位等级），我们将其按'sex'（性别）再进行细分。</p>
-<p><code>python
- sns.barplot(x='class',y='survived',hue='sex',data=titanic)</code></p>
+<p><code>python sns.barplot(x='class',y='survived',hue='sex',data=titanic)</code></p>
 <p><img alt="" src="https://pic2.zhimg.com/80/v2-1029967005b542652aced94a18317aed_hd.jpg" /></p>
 <p>换一组数据试试，将x轴设为'embarked'，y轴设为'survived'，并用'class'进行细分。</p>
 <div class="highlight"><pre><span></span><code><span class="n">sns</span><span class="o">.</span><span class="n">barplot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s1">'embarked'</span><span class="p">,</span><span class="n">y</span><span class="o">=</span><span class="s1">'survived'</span><span class="p">,</span>
@@ -3914,8 +3943,7 @@
 </code></pre></div>
 <p><img alt="" src="https://pic2.zhimg.com/80/v2-383520ac44d3c11064e5b9f2f52ce6c9_hd.jpg" /></p>
 <p>可以通过'hue'参数，对散点图添加更多细分的维度，Seaborn 中会以颜色来进行区分。</p>
-<p><code>python
- sns.stripplot(x='embarked',y='age',hue='who',jitter=1,data=titanic)</code></p>
+<p><code>python sns.stripplot(x='embarked',y='age',hue='who',jitter=1,data=titanic)</code></p>
 <p><img alt="" src="https://pic1.zhimg.com/80/v2-460b50f2aaa6b950c615408bfbc85964_hd.jpg" /></p>
 <div class="highlight"><pre><span></span><code><span class="n">sns</span><span class="o">.</span><span class="n">swarmplot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s1">'embarked'</span><span class="p">,</span><span class="n">y</span><span class="o">=</span><span class="s1">'age'</span><span class="p">,</span><span class="n">hue</span><span class="o">=</span><span class="s1">'who'</span><span class="p">,</span><span class="n">data</span><span class="o">=</span><span class="n">titanic</span><span class="p">)</span>
 </code></pre></div>

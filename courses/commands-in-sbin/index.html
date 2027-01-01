@@ -589,6 +589,8 @@
       
         
       
+        
+      
     
     
     
@@ -651,6 +653,34 @@
     
   
     用 Go 重写 Addax：从数 GB 到 30MB 单二进制的演进之路
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bigdata/addax-next-production-benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Addax Next 生产全量性能实测：从 Java 到 Go 的 2.47 倍提速
   
 
     
@@ -5277,7 +5307,7 @@ Usually<span class="w"> </span>you<span class="w"> </span>only<span class="w"> <
 <p>而且我觉得也没有机会。服务器上吧，MS 的文件系统和 Linux 的文件系统是不会存在一个硬盘上的，服务器上需要双系统吗？自己的机器上，如果有 MS 的文件系统，那么就应该有其操作系统，那么自己的工具修复自己的东西就好了。当然也不排除这种可能性：以前是有双系统，而一些数据是放在 MS 的文件系统上的，后来觉得 MS 的系统不爽，于是咔嚓掉了。</p>
 <p>但是因为数据太多，其他分区也就不懂了，于是就出现了没有 MS 的系统，但是有 MS 的分区。这个时候是不是 dosfsck 能派上用场呢？</p>
 <h3 id="dump">dump<a class="headerlink" href="#dump" title="Permanent link">&para;</a></h3>
-<p>ext2/ext3 文件系统备份。dump 程序检查 ext&#8532; 文件系统上的文件，然后猜测那些文件需要备份。这些文件被复制到指定的磁盘，磁带或者其他存储介质上。他还可以作远程的备份。</p>
+<p>ext2/ext3 文件系统备份。dump 程序检查 ext2/3 文件系统上的文件，然后猜测那些文件需要备份。这些文件被复制到指定的磁盘，磁带或者其他存储介质上。他还可以作远程的备份。</p>
 <p>如果 dump 出来的数据大于指定的备份存储介质，他将分卷。dump 支持的参数比较多。</p>
 <ul>
 <li><code>-level#</code> dump 级别，0 是全备份，0 以上的数字是增量备份。历史原因，dump 程序一般只使用 0-9 这几个数字，不过现在的 dump 版本支持 9 以上的数字（但是，不同的数字意味着什么，man 手册中并没有说）</li>
